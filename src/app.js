@@ -1,0 +1,30 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const cors_1 = require("cors");
+const helmet_1 = require("helmet");
+const morgan_1 = require("morgan");
+const dotenv_1 = require("dotenv");
+const swagger_ui_express_1 = require("swagger-ui-express");
+const swaggerDocument = require("../swagger.json");
+const auth_routes_1 = require("./routes/auth.routes");
+const product_routes_1 = require("./routes/product.routes");
+const order_routes_1 = require("./routes/order.routes");
+const admin_routes_1 = require("./routes/admin.routes");
+dotenv_1.default.config();
+const app = (0, express_1.default)();
+const PORT = process.env.PORT || 3000;
+app.use(express_1.default.json());
+app.use((0, cors_1.default)());
+app.use((0, helmet_1.default)());
+app.use((0, morgan_1.default)('dev'));
+app.use('/api-docs', swagger_ui_express_1.default.serve, swagger_ui_express_1.default.setup(swaggerDocument));
+app.use('/api/auth', auth_routes_1.default);
+app.use('/api/products', product_routes_1.default);
+app.use('/api/orders', order_routes_1.default);
+app.use('/api/admin', admin_routes_1.default);
+app.get('/', (req, res) => {
+    res.send('OMS API is running. Documentation at /api-docs');
+});
+exports.default = app;
+//# sourceMappingURL=app.js.map

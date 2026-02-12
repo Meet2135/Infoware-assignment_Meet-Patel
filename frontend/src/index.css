@@ -1,0 +1,103 @@
+:root {
+  --primary: #2563eb;
+  --secondary: #64748b;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --light: #f3f4f6;
+  --dark: #1f2937;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--light);
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Navbar */
+nav {
+  background-color: var(--primary);
+  color: white;
+  padding: 1rem;
+}
+nav a { color: white; text-decoration: none; margin-right: 1.5rem; }
+nav a:hover { text-decoration: underline; }
+nav button { background: var(--danger); border: none; color: white; padding: 0.5rem 1rem; cursor: pointer; border-radius: 4px; }
+
+/* Page Containers */
+.page-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-top: 2rem;
+}
+
+/* Forms */
+.form-container { max-width: 500px; margin: 0 auto; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+/* Cards & Grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+.card { border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 8px; }
+.card h3 { margin-top: 0; }
+.card .price { font-weight: bold; color: var(--primary); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.data-table th, .data-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+.data-table th { background: #f9fafb; }
+
+/* Status Badges */
+.status-badge { padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.875rem; }
+.status-pending { background: #fef3c7; color: #d97706; }
+.status-approved { background: #d1fae5; color: #059669; }
+.status-fulfilled { background: #dbeafe; color: #2563eb; }
+.status-cancelled { background: #fee2e2; color: #dc2626; }
+
+/* Utility Override for Previous Components */
+.bg-blue-600 { background-color: var(--primary) !important; }
+.text-white { color: white !important; }
+.p-4 { padding: 1rem !important; }
+.shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.flex { display: flex; }
+.justify-between { justify-content: space-between; }
+.items-center { align-items: center; }
+.gap-4 { gap: 1rem; }
+.text-xl { font-size: 1.25rem; }
+.font-bold { font-weight: 700; }
+.bg-red-500 { background-color: var(--danger) !important; }
+.rounded { border-radius: 0.25rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+
+/* Login Fixes */
+.bg-gray-100 { background-color: var(--light); }
+.h-screen { min-height: 100vh; }
+.w-96 { width: 24rem; }
+.bg-white { background-color: white; }
+.p-8 { padding: 2rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.ml-auto { margin-left: auto; }
